@@ -28,6 +28,7 @@ lazy val root =
       name := "smockito",
       scalaVersion := Dependencies.Versions.scala,
       javaAgents := Seq(mockito % Test),
+      javacOptions ++= Seq("--release", Dependencies.Versions.java),
       scalacOptions ++=
         Seq(
           "-encoding",
