@@ -24,7 +24,7 @@ public final class MockitoAgent {
         try {
             premain = method();
         } catch (Throwable e) {
-            System.out.println("Smockito could not start Mockito agent: " + e.getMessage());
+            System.out.println("Smockito could not start Mockito agent: " + e);
             return;
         }
         premain.invoke(null, args, instrumentation);
