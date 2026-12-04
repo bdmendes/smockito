@@ -14,6 +14,15 @@ Description.
 **Full Changelog**: https://github.com/bdmendes/smockito/compare/<prev>...<this>
 -->
 
+## 3.2.1 - 2026-12-04
+
+Smockito's agent now uses only JDK types, so it can start in scenarios where the Scala library is not yet available.
+
+### What's Changed
+* Remove Scala library dependency of MockitoAgent by @bdmendes in https://github.com/bdmendes/smockito/pull/347
+
+**Full Changelog**: https://github.com/bdmendes/smockito/compare/v3.2.0...v3.2.1
+
 ## 3.2.0 - 2026-11-27
 
 This release reduces the memory usage of `calls`, updates the Mockito engine to 5.25.0 and includes some bug fixes.
