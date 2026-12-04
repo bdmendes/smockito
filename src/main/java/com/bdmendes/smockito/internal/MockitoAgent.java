@@ -4,11 +4,11 @@ import java.lang.instrument.Instrumentation;
 import java.lang.reflect.Method;
 
 /**
- * Passes JVM instrumentation to Mockito when it is on the startup classpath.
+ * <p>Passes JVM instrumentation to Mockito when it is on the startup classpath.</p>
  *
  * <p>With sbt 2's default classloader layering, the forked test worker loads the test
  * classpath in a separate classloader after the JVM invokes {@code premain}. The agent
- * uses only JDK types so it can start before the Scala library is visible.
+ * uses only JDK types so it can start before the Scala library is visible.</p>
  */
 public final class MockitoAgent {
     private MockitoAgent() {}
