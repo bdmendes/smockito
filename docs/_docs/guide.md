@@ -68,6 +68,25 @@ Eta-expansion in Scala has its quirks: for instance, it captures any context par
 |but received function expects (Boolean)
 ```
 
+## Signature expansion reference
+
+The eta-expansion required for stubs follows regular Scala rules, with an added conversion from value to a nullary function. When possible, use a simple method reference as in `it.method`.
+
+| Scenario | Correct shape |
+| --- | --- |
+| Value (`val`) or parameterless method | `it.name` |
+| Parameterless method returning a function | `() => it.get` |
+| Method with an empty parameter list | `() => it.flush()` |
+| Normal method with one parameter | `it.exists` |
+| Normal method with multiple parameters | `it.getWith` |
+| Overloaded method | `it.contains(_: String)` |
+| Curried method | `it.getWithCurried(_: String)(_: String)` |
+| Contextual parameter | `it.greet()(using _: User)` |
+| Context bound | `it.encode[Int](_: Int)(using _: Encoder[Int])` |
+| By-name parameter | `it.hasCount(_: Int)` |
+| Scala variable arguments | `it.containsOneOf(_*)` |
+| Java variable arguments | `(f: String, as: Array[AnyRef]) => it.printf(f, as*)` |
+
 # Setting up Mocks
 
 With the eta-expansion and context parameters in place, setting up mocks becomes straightforward.
