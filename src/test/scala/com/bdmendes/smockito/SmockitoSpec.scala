@@ -25,21 +25,6 @@ class SmockitoSpec extends munit.FunSuite with Smockito:
   test("wrap a raw Mockito mock"):
     val repository = mock[Repository[User]]
 
-    abstract class Calculator:
-      def step(a: Int, b: Int, c: Int, d: Int): Int
-
-    val calc =
-      mock[Calculator].on(it.step):
-        case (a, _, _, _) =>
-          a
-
-    val calc2 = mock[Calculator].on(it.step)(_.a)
-
-    val calc3 =
-      mock[Calculator].on(it.step):
-        case (a = a) =>
-          a
-
     // A Mock[T] is implicitly a `T`, so one can use Mockito methods on it.
     // Note that we use the `doReturn.when` style instead of the `when.thenReturn`
     // since the latter would call the method and trigger our default exception.
