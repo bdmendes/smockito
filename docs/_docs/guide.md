@@ -147,6 +147,25 @@ assert(filter.calls(it.compute(_: Int)) == List(1, 2))
 
 For methods with multiple parameters, `calls` returns a named tuple of arguments for each invocation, where the names are the same as the parameter names in the method signature. Arguments of methods with multiple parameter lists are concatenated into a single tuple.
 
+One should use `times` or `calls` instead of manually tracking stub interactions if possible. For instance, instead of:
+
+```scala
+abstract class Getter:
+  def get(x: Int, y: Int): Int
+
+var seenX = List.empty[Int]
+val getter = mock[Getter].on(it.get): (x, _) =>
+  seenX = seenX :+ x
+  0
+```
+
+Resort to the already available, thread-safe call history:
+
+```scala
+val getter = mock[Getter].on(it.get)(_ => 0)
+def seenX = getter.calls(it.get).map(_.x)
+```
+
 # Other Use Cases
 
 With the basics covered, you should be able to use Smockito for most common mocking scenarios. However, there are some additional use cases that may arise in more complex tests.
