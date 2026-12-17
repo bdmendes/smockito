@@ -290,7 +290,9 @@ private object Mock:
             ArgumentMatchers.any[X]().asInstanceOf[X]
 
   def apply[T <: AnyRef](using ct: ClassTag[T]): Mock[T] =
-    Mockito.mock(
-      ct.runtimeClass.asInstanceOf[Class[T]],
-      Mockito.withSettings().defaultAnswer(DefaultAnswer)
-    )
+    val cls = ct.runtimeClass.asInstanceOf[Class[T]]
+    val settings = Mockito.withSettings().defaultAnswer(DefaultAnswer)
+    if cls.isInterface then
+      // Avoids code generation, but cannot mock final methods and classes.
+      settings.mockMaker(MockMakers.PROXY)
+    Mockito.mock(cls, settings)
