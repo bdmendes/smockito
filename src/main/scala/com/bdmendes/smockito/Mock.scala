@@ -211,10 +211,17 @@ private object Mock:
     var matching: collection.Seq[Invocation] = Seq.empty
     val collect: VerificationMode =
       data =>
+        val target = data.getTarget
         // Make sure not to perform any collection copies here, e.g. via `toSeq`.
-        matching = data.getAllInvocations.asScala.filter(data.getTarget.matches)
-        // Like Mockito's own modes, so that `verifyNoMoreInteractions` accounts for them.
-        matching.foreach(_.markVerified())
+        matching =
+          data
+            .getAllInvocations
+            .asScala
+            .collect:
+              case invocation if target.matches(invocation) =>
+                // Like Mockito's own modes, so that `verifyNoMoreInteractions` accounts for them.
+                invocation.markVerified()
+                invocation
     withCleanup:
       val target = method(using Mockito.verify(mock, collect))
       target(Tuple.fromArray(mapArguments[A, Any](info)(anyMatcher)).asInstanceOf[A])
